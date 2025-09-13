@@ -1,0 +1,499 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>HEIC to JPG Converter Online - Free & Fast</title>
+    <meta name="description" content="Convert HEIC to JPG online for free. The fastest, most secure HEIC converter to share, upload, & edit your iPhone photos universally.">
+    <meta name="keywords" content="HEIC to JPG, convert HEIC, HEIC converter, convertir HEIC en JPG, convertisseur HEIC, iPhone photos converter, batch HEIC to JPG">
+
+    <style>
+        /* Global Styles */
+        body {
+            font-family: "Inter", sans-serif;
+            background: #f7f9fc;
+            color: #222;
+            margin: 0;
+            padding: 0;
+            position: relative;
+        }
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 2rem;
+            text-align: center;
+        }
+
+        /* Logo Position */
+        .logo {
+            position: absolute;
+            top: 2rem;
+            left: 2rem;
+            height: 60px;
+            width: auto;
+        }
+
+        /* Header Section */
+        header {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            gap: 1rem;
+            margin-bottom: 3rem;
+            padding-top: 2rem;
+        }
+        header h1 {
+            font-size: 3rem;
+            font-weight: 700;
+            line-height: 1.2;
+        }
+        header p {
+            font-size: 1.3rem;
+            max-width: 700px;
+        }
+
+        /* Drag & Drop / Upload Section */
+        #drop-zone {
+            border: 2px dashed #bbb;
+            border-radius: 0.75rem;
+            padding: 4rem;
+            text-align: center;
+            color: #666;
+            font-size: 1.5rem;
+            cursor: pointer;
+            transition: background 0.3s, border-color 0.3s;
+        }
+        #drop-zone.dragover {
+            background: #eef7ff;
+            border-color: #3399ff;
+        }
+        #file-input {
+            display: none;
+        }
+
+        /* Progress Bar */
+        #progress-container {
+            width: 100%;
+            background: #eee;
+            border-radius: 0.5rem;
+            margin-top: 1rem;
+            display: none;
+        }
+        #progress-bar {
+            width: 0%;
+            height: 1.2rem;
+            background: #3399ff;
+            border-radius: 0.5rem;
+            transition: width 0.3s;
+        }
+
+        /* Download Button */
+        #download-btn {
+            display: none;
+            margin-top: 1.5rem;
+            padding: 1rem 2rem;
+            background: #3399ff;
+            color: #fff;
+            border: none;
+            border-radius: 0.6rem;
+            font-size: 1.2rem;
+            cursor: pointer;
+            transition: background 0.3s;
+            text-decoration: none;
+        }
+        #download-btn:hover {
+            background: #2277dd;
+        }
+
+        /* Debug Info */
+        #debug-info {
+            margin-top: 1rem;
+            padding: 1rem;
+            background: #f0f0f0;
+            border-radius: 0.5rem;
+            display: none;
+            text-align: left;
+            font-family: monospace;
+            font-size: 0.9rem;
+        }
+
+        /* Images Gallery */
+        #images-gallery {
+            display: none;
+            margin-top: 2rem;
+            padding: 2rem;
+            background: #fff;
+            border-radius: 1rem;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+        
+        .image-item {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            padding: 1rem;
+            border: 1px solid #eee;
+            border-radius: 0.5rem;
+            margin-bottom: 1rem;
+            background: #f9f9f9;
+        }
+        
+        .image-preview {
+            width: 80px;
+            height: 80px;
+            object-fit: cover;
+            border-radius: 0.5rem;
+            border: 2px solid #ddd;
+        }
+        
+        .image-info {
+            flex: 1;
+            text-align: left;
+        }
+        
+        .image-info h4 {
+            margin: 0 0 0.5rem 0;
+            font-size: 1.1rem;
+            color: #333;
+        }
+        
+        .image-info p {
+            margin: 0;
+            font-size: 0.9rem;
+            color: #666;
+        }
+        
+        .image-download-btn {
+            padding: 0.75rem 1.5rem;
+            background: #28a745;
+            color: white;
+            border: none;
+            border-radius: 0.5rem;
+            cursor: pointer;
+            font-size: 1rem;
+            transition: background 0.3s;
+            text-decoration: none;
+            display: inline-block;
+        }
+        
+        .image-download-btn:hover {
+            background: #218838;
+        }
+
+        /* FAQ Section */
+        section h2 {
+            font-size: 1.8rem;
+            margin-top: 2rem;
+            margin-bottom: 1rem;
+            text-align: center;
+        }
+        section article {
+            margin-top: 1rem;
+            background: #f0f4f8;
+            padding: 1rem;
+            border-radius: 0.5rem;
+        }
+        section article h3 {
+            margin: 0 0 0.5rem 0;
+            font-size: 1.2rem;
+        }
+        section article p {
+            margin: 0;
+            font-size: 1rem;
+        }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            margin-top: 3rem;
+            padding-top: 2rem;
+            border-top: 1px solid #ddd;
+            font-size: 0.9rem;
+            color: #555;
+        }
+
+        /* Responsive */
+        @media (max-width: 600px) {
+            header h1 {
+                font-size: 2rem;
+            }
+            header p {
+                font-size: 1rem;
+                max-width: 100%;
+            }
+            #download-btn {
+                width: 100%;
+            }
+            .logo {
+                top: 1rem;
+                left: 1rem;
+                height: 50px;
+            }
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <img src="{{ url_for('static', filename='heic2jpg.png') }}" alt="HEIC2JPG Logo" class="logo">
+
+    <header>
+        <h1>Free HEIC to JPG Converter Online</h1>
+        <p>Fast, secure, and easy tool to convert your iPhone photos into universally supported JPG format.</p>
+    </header>
+
+    <section id="upload">
+        <h2>Upload Your HEIC Files</h2>
+        <div id="drop-zone">Drag & drop HEIC files here or click to select</div>
+        <input type="file" id="file-input" accept=".heic,.heif,.HEIC,.HEIF" multiple>
+        <div id="progress-container">
+            <div id="progress-bar"></div>
+        </div>
+        <a id="download-btn">Download JPG</a>
+        
+        <!-- Debug Information -->
+        <div id="debug-info"></div>
+        
+        <!-- Gallery for converted images -->
+        <div id="images-gallery">
+            <h3>Converted Images</h3>
+            <div id="images-list"></div>
+        </div>
+    </section>
+
+    <section id="faq">
+        <h2>FAQ - HEIC to JPG Conversion</h2>
+        <article>
+            <h3>Why convert HEIC to JPG?</h3>
+            <p>HEIC images are high-quality but not always supported on Windows, Android, or web platforms. JPG ensures universal compatibility.</p>
+        </article>
+        <article>
+            <h3>How to convert HEIC to JPG?</h3>
+            <p>Simply upload your HEIC files above, and our converter will instantly generate JPG versions you can download.</p>
+        </article>
+        <article>
+            <h3>Is my data safe?</h3>
+            <p>All files are automatically deleted from our servers after conversion. Your privacy is 100% secure.</p>
+        </article>
+    </section>
+
+    <section lang="fr">
+        <h2>Convertisseur HEIC en JPG Gratuit</h2>
+        <p>Notre outil rapide et sécurisé vous permet de transformer vos photos iPhone HEIC en JPG universellement compatible.</p>
+    </section>
+
+    <footer>
+        <p>© 2025 HEIC to JPG Converter - Fast, Free & Secure</p>
+    </footer>
+</div>
+
+<script>
+    const dropZone = document.getElementById('drop-zone');
+    const fileInput = document.getElementById('file-input');
+    const progressContainer = document.getElementById('progress-container');
+    const progressBar = document.getElementById('progress-bar');
+    const downloadBtn = document.getElementById('download-btn');
+    const debugInfo = document.getElementById('debug-info');
+    const imagesGallery = document.getElementById('images-gallery');
+    const imagesList = document.getElementById('images-list');
+
+    function log(message) {
+        console.log(message);
+        debugInfo.innerHTML += message + '<br>';
+        debugInfo.style.display = 'block';
+    }
+
+    // Click to select
+    dropZone.addEventListener('click', () => fileInput.click());
+
+    // Drag & Drop
+    dropZone.addEventListener('dragover', e => {
+        e.preventDefault();
+        dropZone.classList.add('dragover');
+    });
+    dropZone.addEventListener('dragleave', () => dropZone.classList.remove('dragover'));
+    dropZone.addEventListener('drop', e => {
+        e.preventDefault();
+        dropZone.classList.remove('dragover');
+        handleFiles(e.dataTransfer.files);
+    });
+
+    // File input change
+    fileInput.addEventListener('change', () => handleFiles(fileInput.files));
+
+    function handleFiles(files) {
+        if (!files.length) {
+            log('No files selected');
+            return;
+        }
+        
+        // Reset
+        debugInfo.innerHTML = '';
+        debugInfo.style.display = 'none';
+        imagesList.innerHTML = '';
+        imagesGallery.style.display = 'none';
+        downloadBtn.style.display = 'none';
+        
+        log(`Processing ${files.length} files`);
+        
+        // Check HEIC files
+        const validFiles = [];
+        for (let file of files) {
+            log(`File: ${file.name}, Size: ${file.size}, Type: ${file.type}`);
+            if (file.name.toLowerCase().match(/\.(heic|heif)$/)) {
+                validFiles.push(file);
+                log(`✓ Valid HEIC file: ${file.name}`);
+            } else {
+                log(`✗ Invalid file: ${file.name}`);
+            }
+        }
+        
+        if (validFiles.length === 0) {
+            alert('Please select valid HEIC files only.');
+            return;
+        }
+        
+        log(`Converting ${validFiles.length} valid HEIC files...`);
+        
+        const formData = new FormData();
+        for (let file of validFiles) {
+            formData.append('files', file);
+        }
+
+        progressContainer.style.display = 'block';
+        progressBar.style.width = '20%';
+
+        log('Sending request to server...');
+
+        fetch('/convert', {
+            method: 'POST',
+            body: formData
+        })
+        .then(response => {
+            log(`Server response status: ${response.status}`);
+            log(`Content-Type: ${response.headers.get('content-type')}`);
+            
+            progressBar.style.width = '60%';
+            
+            if (!response.ok) {
+                throw new Error(`Server error: ${response.status}`);
+            }
+            
+            const contentType = response.headers.get('content-type');
+            
+            if (contentType && contentType.includes('image/jpeg')) {
+                log('Single JPEG response received');
+                return handleSingleImage(response, validFiles[0]);
+            } else if (contentType && contentType.includes('application/zip')) {
+                log('ZIP response received');
+                return handleZipResponse(response, validFiles);
+            } else if (contentType && contentType.includes('application/json')) {
+                log('JSON response received (likely error)');
+                return response.json().then(data => {
+                    throw new Error(data.error || 'Unknown error');
+                });
+            } else {
+                throw new Error(`Unexpected content type: ${contentType}`);
+            }
+        })
+        .then(() => {
+            progressBar.style.width = '100%';
+            log('✓ Conversion completed successfully!');
+        })
+        .catch(err => {
+            log(`✗ Error: ${err.message}`);
+            console.error('Conversion error:', err);
+            alert('Conversion failed: ' + err.message);
+        })
+        .finally(() => {
+            setTimeout(() => {
+                progressContainer.style.display = 'none';
+            }, 1000);
+        });
+    }
+
+    function handleSingleImage(response, originalFile) {
+        const disposition = response.headers.get('Content-Disposition');
+        let filename = originalFile.name.replace(/\.(heic|heif)$/i, '.jpg');
+        
+        if (disposition && disposition.indexOf('attachment') !== -1) {
+            const matches = /filename[^;=\n]*=((['"]).*?\2|[^;\n]*)/.exec(disposition);
+            if (matches != null && matches[1]) {
+                filename = matches[1].replace(/['"]/g, '');
+            }
+        }
+
+        return response.blob().then(blob => {
+            log(`Creating download for single image: ${filename}`);
+            showImageInGallery(blob, filename, originalFile.name);
+        });
+    }
+
+    function handleZipResponse(response, originalFiles) {
+        return response.blob().then(blob => {
+            log('Creating ZIP download');
+            const zipUrl = window.URL.createObjectURL(blob);
+            downloadBtn.href = zipUrl;
+            downloadBtn.download = 'converted_images.zip';
+            downloadBtn.textContent = 'Download All as ZIP';
+            downloadBtn.style.display = 'inline-block';
+            
+            // Convert individual files for gallery
+            convertIndividualFiles(originalFiles);
+        });
+    }
+
+    function convertIndividualFiles(files) {
+        log('Converting files individually for gallery...');
+        
+        files.forEach((file, index) => {
+            const formData = new FormData();
+            formData.append('files', file);
+            
+            setTimeout(() => {
+                fetch('/convert', {
+                    method: 'POST',
+                    body: formData
+                })
+                .then(response => {
+                    if (response.ok && response.headers.get('content-type').includes('image/jpeg')) {
+                        return response.blob();
+                    }
+                    throw new Error(`Failed to convert ${file.name}`);
+                })
+                .then(blob => {
+                    const filename = file.name.replace(/\.(heic|heif)$/i, '.jpg');
+                    showImageInGallery(blob, filename, file.name);
+                    log(`✓ Individual conversion complete: ${filename}`);
+                })
+                .catch(error => {
+                    log(`✗ Failed to convert ${file.name}: ${error.message}`);
+                });
+            }, index * 500); // Stagger requests
+        });
+    }
+
+    function showImageInGallery(blob, filename, originalName) {
+        const imageUrl = window.URL.createObjectURL(blob);
+        
+        const imageItem = document.createElement('div');
+        imageItem.className = 'image-item';
+        
+        imageItem.innerHTML = `
+            <img src="${imageUrl}" alt="${filename}" class="image-preview">
+            <div class="image-info">
+                <h4>${filename}</h4>
+                <p>Converted from ${originalName}</p>
+            </div>
+            <a href="${imageUrl}" download="${filename}" class="image-download-btn">Download JPG</a>
+        `;
+        
+        imagesList.appendChild(imageItem);
+        imagesGallery.style.display = 'block';
+        
+        log(`✓ Added to gallery: ${filename}`);
+    }
+</script>
+</body>
+</html>
